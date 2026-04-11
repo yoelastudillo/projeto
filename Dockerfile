@@ -64,13 +64,10 @@ ENTRYPOINT ["/rails/bin/docker-entrypoint"]
 EXPOSE 80
 CMD ["./bin/thrust", "./bin/rails", "server"]
 
-# Copiar app
-COPY --from=build /rails /rails
 
-# 🔥 AGREGÁ ESTO
-RUN chown -R rails:rails /rails
+COPY --from=build --chown=rails:rails /rails /rails
 
-# Cambiar a usuario rails
+RUN mkdir -p /rails/tmp/pids /rails/tmp/sockets /rails/log && \
+    chmod -R 755 /rails/tmp /rails/log
+
 USER rails
-RUN mkdir -p /rails/tmp/pids /rails/tmp/sockets
-RUN chown -R rails:rails /rails/tmp

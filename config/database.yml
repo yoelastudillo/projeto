@@ -1,15 +1,15 @@
 default: &default
-  adapter: sqlite3
-  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
-  timeout: 5000
+  adapter: postgresql
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
 
 development:
   <<: *default
-  database: storage/development.sqlite3
+  database: myapp_development
 
 test:
   <<: *default
-  database: storage/test.sqlite3
+  database: myapp_test
 
 production:
+  <<: *default
   url: <%= ENV["DATABASE_URL"] %>
