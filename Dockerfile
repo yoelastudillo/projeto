@@ -58,8 +58,6 @@ USER rails
 COPY --from=build /usr/local/bundle /usr/local/bundle
 COPY --from=build /rails /rails
 
-# Limpiar cosas innecesarias (reduce tamaño)
-RUN rm -rf node_modules tmp/cache
 
 ENTRYPOINT ["/rails/bin/docker-entrypoint"]
 
