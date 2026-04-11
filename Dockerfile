@@ -37,19 +37,24 @@ RUN yarn build:css
 RUN SECRET_KEY_BASE_DUMMY=1 bundle exec rails assets:precompile
 
 # ---------------- FINAL ----------------
+# ---------------- FINAL STAGE ----------------
 FROM base
 
 RUN groupadd --system --gid 1000 rails && \
     useradd rails --uid 1000 --gid 1000 --create-home --shell /bin/bash
 
+# Copy files BEFORE switching user
 COPY --from=build /usr/local/bundle /usr/local/bundle
 COPY --from=build /rails /rails
 
-RUN mkdir -p /rails/tmp/pids /rails/tmp/sockets /rails/log && \
+# Fix permissions
+RUN chown -R rails:rails /rails && \
+    mkdir -p /rails/tmp/pids /rails/tmp/sockets /rails/log && \
     chmod -R 755 /rails/tmp /rails/log
 
 USER rails
 
-EXPOSE 3000
+ENTRYPOINT ["/rails/bin/docker-entrypoint"]
 
-CMD ["bash", "-c", "bin/rails db:prepare && bin/rails server -b 0.0.0.0 -p ${PORT:-3000}"]
+EXPOSE 3000
+CMD ["bin/rails", "server", "-b", "0.0.0.0"]
