@@ -11,7 +11,7 @@ test:
   database: myapp_test
 
 production:
-  primary:
-    url: <%= ENV["DATABASE_URL"] %>
-  queue:
-    url: <%= ENV["DATABASE_URL"] %>
+  <<: *default
+  url: <%= ENV["DATABASE_URL"] %>
+  # Asegúrate de que estas líneas o algo similar existan:
+  sslmode: 'require'

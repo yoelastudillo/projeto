@@ -7,7 +7,7 @@ WORKDIR /rails
 
 RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y \
-      curl libjemalloc2 libvips sqlite3 && \
+      curl libjemalloc2 libvips postgresql-client libpq5 && \
     rm -rf /var/lib/apt/lists/*
 
 ENV RAILS_ENV=production \
@@ -21,7 +21,7 @@ FROM base AS build
 
 RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y \
-      build-essential git libyaml-dev pkg-config nodejs npm && \
+      build-essential git libyaml-dev pkg-config nodejs npm libpq-dev && \
     npm install -g yarn && \
     rm -rf /var/lib/apt/lists/*
 
