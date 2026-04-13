@@ -1,0 +1,35 @@
+wb = xlsx_package.workbook
+
+header_style = wb.styles.add_style(
+  b: true,
+  alignment: { horizontal: :center },
+  bg_color: "D9EAF7"
+)
+
+group_style = wb.styles.add_style(
+  b: true,
+  bg_color: "BDD7EE"
+)
+if @layout == "1"
+    wb.add_worksheet(name: "Products") do |sheet| #crea 1 hoja de excel
+
+        @products_grouped.each do |status, products| #itera status de products_grouped
+            sheet.add_row [status], style: group_style
+            sheet.add_row ["Nome", "Body", "Status"], style: header_style
+
+            products.each do |product|
+                sheet.add_row [product.name, product.body, product.status] #itera los productos dentro de cada status
+            end
+        end
+    end
+elsif @layout == "2"
+    @products_grouped.each do |status, products| #itera status
+        wb.add_worksheet(name: status.to_s) do |sheet| #itera hoja dentro de estatus
+            sheet.add_row ["Nome", "Body", "Status"], style: header_style
+
+            products.each do |product|
+                sheet.add_row [product.name, product.body, product.status] #itera los productos dentro de cada status
+            end
+        end
+    end
+end

@@ -1,5 +1,6 @@
 source "https://rubygems.org"
-
+gem "caxlsx"
+gem "caxlsx_rails"
 gem "foreman"
 gem "cssbundling-rails"
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"

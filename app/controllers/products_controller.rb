@@ -3,10 +3,18 @@ class ProductsController < ApplicationController
 
   # GET /products or /products.json
   def index
-     # current_page = (params[:page] || 1).to_i
-     # @products = Product.desc_order.page(current_page)
-     # @products = Product.all
-     @products_grouped = Product.all.group_by(&:status)
+    # current_page = (params[:page] || 1).to_i
+    # @products = Product.desc_order.page(current_page)
+    @products = Product.all
+    @products_grouped = Product.all.group_by(&:status)
+    @layout = params[:layout]
+
+    respond_to do |format|
+      format.html
+      format.xlsx do
+        render xlsx: "index", filename: "products.xlsx"
+      end
+    end
   end
 
   # GET /products/1 or /products/1.json
