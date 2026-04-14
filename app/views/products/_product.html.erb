@@ -13,7 +13,6 @@
         <%= f.select :status,
                      Product.statuses.keys,
                      { selected: product.status },
-                     class: "form-select form-select-sm",
                      onclick: "event.stopPropagation()",
                      onchange: "event.stopPropagation(); this.form.requestSubmit();" %>
       <% end %>

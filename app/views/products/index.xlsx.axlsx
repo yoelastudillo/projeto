@@ -21,6 +21,35 @@ if @layout == "1"
                 sheet.add_row [product.name, product.body, product.status] #itera los productos dentro de cada status
             end
         end
+
+        #------GRAFICO TORTA-----
+        # Espacio entre la tabla principal y el resumen
+        sheet.add_row []
+        sheet.add_row []
+
+        # Resumen para el gráfico
+        summary_start_row = sheet.rows.size + 1
+
+        sheet.add_row ["Status", "Cantidad"]
+
+        @data.each do |status, count|
+            sheet.add_row [status, count]
+        end
+
+        summary_end_row = sheet.rows.size
+
+        if @data.any?
+            sheet.add_chart(Axlsx::PieChart, title: "Distribución de productos por status") do |chart|
+            chart.add_series(
+                data: sheet["B#{summary_start_row + 1}:B#{summary_end_row}"],
+                labels: sheet["A#{summary_start_row + 1}:A#{summary_end_row}"]
+            )
+
+            chart.start_at 3, summary_start_row - 1
+            chart.end_at 10, summary_start_row + 15
+            end
+        end
+        #------FIN GRAFICO TORTA-----
     end
 elsif @layout == "2"
     @products_grouped.each do |status, products| #itera status

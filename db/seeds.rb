@@ -11,7 +11,7 @@ Product.create!([
   {
     name: "Arroz branco",
     body: "Pacote de arroz tipo branco para uso diario",
-    status: :Activo
+    status: :Inactivo
   },
   {
     name: "Feijao preto",
@@ -41,7 +41,7 @@ Product.create!([
   {
     name: "Molho de tomate",
     body: "Molho pronto de tomate para massas",
-    status: :Activo
+    status: :Inactivo
   },
   {
     name: "Oleo de soja",
@@ -51,7 +51,7 @@ Product.create!([
   {
     name: "Farinha de trigo",
     body: "Farinha branca para bolos e paes",
-    status: :Activo
+    status: :Inactivo
   },
   {
     name: "Biscoito doce",
