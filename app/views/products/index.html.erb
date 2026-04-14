@@ -6,16 +6,21 @@
 <!--overflow-auto → permite scroll horizontal-->
 
 <div class="container-fluid">
-<div class="row">
-  <%  @products_grouped.each do |status, products| %>
-  <div class="col">
-    <%= render "column", status: status, products: products %>
-  </div>
-<%end%>
- </div> </div>
-  <div class="form-actions", data-step="2", data-intro="Este botón permite crear un nuevo producto">
-  <%= link_to "Nova card", new_product_path, class: "btn btn-secondary" %><br/>
+  <div class="d-flex flex-nowrap overflow-auto">
+    <div class="row" data-step="1" data-intro="Este es el tablero de productos">
+      <%  @products_grouped.each do |status, products| %>
+      <div class="col">
+      <%= render "column", status: status, products: products %>
+      </div>
+      <%end%>
+      </div>
+  </div> 
+
+  <div class="form-actions">
+  <%= link_to "Nova card", new_product_path, class: "btn btn-secondary",  data: { step: 2, intro: "Este botón permite crear un nuevo producto" }%><br/>
+  <div data-step="3", data-intro="Estos links son para exportar los datos en excel, cuenta con dos variantes.">
   <%= link_to "Descargar Excel 1", products_path(format: :xlsx, layout: "1") %><br/>
   <%= link_to "Descargar Excel 2", products_path(format: :xlsx, layout: "2") %>
-</div>
+  </div>
+</div></div>
 <!--<%#= render "pagination" %-->
